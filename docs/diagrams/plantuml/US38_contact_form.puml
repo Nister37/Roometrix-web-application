@@ -1,0 +1,47 @@
+@startuml US38_Contact_Form
+title US38: Contact customer department through a form\nAs a Potential customer, I want to contact customer department\nso that I can ask more questions or reach for help
+
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+
+actor "Customer" as Client
+participant "GlobalController" as Controller
+participant "ContactService" as ContactService
+participant "EmailService" as EmailService
+participant "Model" as Model
+
+== Display Contact Form ==
+Client -> Controller: GET /public/contact
+activate Controller
+Controller --> Client: public/contact page
+deactivate Controller
+
+== Submit Contact Form ==
+Client -> Controller: POST /public/contact/submit\n(fullName, email, subject, message)
+activate Controller
+
+Controller -> Controller: Create ContactMessage object
+
+Controller -> ContactService: processContactForm(contactMessage)
+activate ContactService
+
+ContactService -> EmailService: sendContactFormToAdmin(contactMessage)
+activate EmailService
+note right: Send email to admin with\ncustomer's inquiry details
+EmailService --> ContactService: success
+deactivate EmailService
+
+ContactService -> EmailService: sendContactConfirmationToCustomer(contactMessage)
+activate EmailService
+note right: Send confirmation email\nto customer
+EmailService --> ContactService: success
+deactivate EmailService
+
+ContactService --> Controller: success
+deactivate ContactService
+
+Controller -> Model: addAttribute("success", true)
+Controller --> Client: public/contact with success message
+deactivate Controller
+
+@enduml

@@ -47,6 +47,9 @@ dependencies {
     testImplementation("io.cucumber:cucumber-junit-platform-engine:7.15.0")
     testImplementation("org.junit.platform:junit-platform-suite:1.10.2")
 
+    // Load .env file as Spring property source in all environments
+    implementation("me.paulschwarz:spring-dotenv:4.0.0")
+
     // H2 Database for Testing
     testImplementation("com.h2database:h2:2.2.224")
 }
